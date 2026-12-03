@@ -123,6 +123,7 @@
     <h2>Thank you!</h2>
     <p class="big">Your questionnaire has been submitted to AI4DigiT<span id="thanksRef"></span>.</p>
     <p class="big">We will shortly send you the analysis of your Digital Maturity Assessment and get in contact with you.</p>
+    <p class="big" id="thanksAcct" hidden></p>
     <hr>
     <p class="big" lang="sq"><b>Faleminderit!</b> Pyetësori juaj iu dërgua AI4DigiT. Së shpejti do t'ju dërgojmë analizën e Vlerësimit të Maturitetit Digjital dhe do të kontaktojmë me ju.</p>
     <p class="actions" style="justify-content:center">
@@ -567,6 +568,11 @@ form.addEventListener("submit", e => {
         if (!ok || !j.ok) throw new Error(j.error || "not saved");
         msg.className = "msg";
         document.getElementById("thanksRef").textContent = j.id ? ` (reference #${j.id})` : "";
+        if (j.account) {
+          const a = document.getElementById("thanksAcct");
+          a.innerHTML = `Your company account on the <b>AI4DigiT portal</b> has been created (user: <b>${esc(j.account)}</b>). We will send you the access details.<br><span lang="sq">U krijua llogaria e kompanisë suaj në <b>portalin AI4DigiT</b> (përdoruesi: <b>${esc(j.account)}</b>). Do t'ju dërgojmë të dhënat e hyrjes.</span>`;
+          a.hidden = false;
+        }
         form.hidden = true;
         document.body.classList.add("done");
         document.getElementById("thanks").hidden = false;
@@ -584,6 +590,20 @@ form.addEventListener("submit", e => {
 
 document.getElementById("btnPrintCopy").onclick = () => window.print();
 restore();
+// inside the portal, start from the signed-in company's details (empty fields only)
+if (!/(^|\.)ai4digit\.eu$/.test(location.hostname) || location.hostname === "portal.ai4digit.eu") {
+  fetch("/dma/prefill", {credentials: "same-origin"}).then(r => r.ok ? r.json() : {}).then(p => {
+    Object.entries(p || {}).forEach(([k, v]) => {
+      const els = form.querySelectorAll(`[name="${k}"]`);
+      if (!els.length) return;
+      if (els[0].type === "radio") { if (![...els].some(e => e.checked)) els.forEach(e => { if (e.value === v) e.checked = true; }); }
+      else if (!els[0].value.trim()) els[0].value = v;
+    });
+    if (p && p.a1_name && !form.s1_name.value) form.s1_name.value = p.a1_name;
+    if (p && p.a1_vat && !form.s1_vat.value) form.s1_vat.value = p.a1_vat;
+    save();
+  }).catch(() => {});
+}
 // timepoint: a link such as dma.html?t=T1 preselects the follow-up round
 const tpSel = document.getElementById("s1_timepoint");
 const tpUrl = (new URLSearchParams(location.search).get("t") || "").toUpperCase();
