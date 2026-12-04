@@ -570,7 +570,7 @@ form.addEventListener("submit", e => {
         document.getElementById("thanksRef").textContent = j.id ? ` (reference #${j.id})` : "";
         if (j.account) {
           const a = document.getElementById("thanksAcct");
-          a.innerHTML = `Your company account on the <b>AI4DigiT portal</b> has been created (user: <b>${esc(j.account)}</b>). We will send you the access details.<br><span lang="sq">U krijua llogaria e kompanisë suaj në <b>portalin AI4DigiT</b> (përdoruesi: <b>${esc(j.account)}</b>). Do t'ju dërgojmë të dhënat e hyrjes.</span>`;
+          a.innerHTML = `Your company and an account on the <b>AI4DigiT portal</b> have been registered (user: <b>${esc(j.account)}</b>). The account is awaiting approval by AI4DigiT: once approved, you will receive the access details by e-mail.<br><span lang="sq">Kompania juaj dhe një llogari në <b>portalin AI4DigiT</b> u regjistruan (përdoruesi: <b>${esc(j.account)}</b>). Llogaria pret aprovimin nga AI4DigiT: pas aprovimit do të merrni të dhënat e hyrjes me email.</span>`;
           a.hidden = false;
         }
         form.hidden = true;
