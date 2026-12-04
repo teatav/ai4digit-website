@@ -349,3 +349,33 @@ section:not(.hero) h2.reveal.in::after { width: 56px; }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1280px) and (min-width: 721px) { .nav-links { gap: 14px; } .nav-links a { font-size: .9em; } }
 @media (max-width: 1060px) and (min-width: 721px) { .nav-links { gap: 10px; } .nav-links a { font-size: .82em; } }
+
+/* DMA: primary call to action (nav button, hero, band) */
+.nav-links a.nav-cta { background: var(--coral); color: #fff; padding: 7px 14px; border-radius: 999px; border-bottom: 0; }
+.nav-links a.nav-cta:hover { background: #ef6253; color: #fff; }
+.hero-note { margin: 10px 0 0; font-size: .88rem; color: var(--steel); }
+.dma-section { padding-top: 10px; }
+.dma-band .dma-eyebrow { color: var(--peach); }
+.dma-steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  max-width: 980px; margin: 26px auto 28px; padding: 0; text-align: left; }
+.dma-steps li { counter-increment: s; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px; padding: 18px 18px 16px 62px; position: relative; }
+.dma-steps li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--coral); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.dma-steps b { display: block; color: #fff; font-family: "Montserrat", sans-serif; margin-bottom: 4px; }
+.dma-steps span { color: rgba(255,255,255,.82); font-size: .92rem; line-height: 1.45; }
+.dma-btn { font-size: 1.05rem; padding: 14px 30px; }
+@media (max-width: 860px) { .dma-steps { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .nav-links.open a.nav-cta { align-self: flex-start; } }
+@media (max-width: 1480px) and (min-width: 721px) { .nav-links { gap: 11px; } .nav-links a { font-size: .86em; } .nav-links a.nav-cta { padding: 6px 10px; } }
+/* below 1320 px the full menu no longer fits next to the EU badge and the flags: use the menu button */
+@media (max-width: 1320px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; align-items: flex-start; position: absolute; top: 72px; left: 0; right: 0;
+    background: var(--white); border-bottom: 1px solid var(--mid-grey); padding: 18px 24px; gap: 12px; z-index: 50;
+  }
+  .nav-links.open a { font-size: 1rem; }
+  .nav-toggle { display: block; }
+  .nav { position: relative; }
+}

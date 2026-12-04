@@ -173,7 +173,7 @@
   });
 
   /* Newsletter badge — animated envelope with broadcast rings */
-  var cta = document.querySelector(".cta-band");
+  var cta = document.querySelector(".cta-band:not(.dma-band)");
   if (cta) {
     var badge = document.createElement("div");
     badge.className = "news-badge";
